@@ -286,23 +286,23 @@ export const lucrari: { k: StockKey; titlu: string; loc: string; tall?: boolean 
   { k: "pervaz2", titlu: "Fereastră cu pervaz lat", loc: "Tecuci" },
 ];
 
-/** Localități din zona de montaj (coordonate aproximative, pentru schema hărții). */
-export const zone = [
-  { nume: "Tecuci", lat: 45.849, lng: 27.434, sediu: true },
-  { nume: "Galați", lat: 45.435, lng: 28.008 },
-  { nume: "Liești", lat: 45.62, lng: 27.53 },
-  { nume: "Ivești", lat: 45.68, lng: 27.52 },
-  { nume: "Matca", lat: 45.857, lng: 27.533 },
-  { nume: "Munteni", lat: 45.93, lng: 27.43 },
-  { nume: "Cosmești", lat: 45.86, lng: 27.31 },
-  { nume: "Umbrărești", lat: 45.72, lng: 27.47 },
-  { nume: "Cudalbi", lat: 45.785, lng: 27.7 },
-  { nume: "Valea Mărului", lat: 45.83, lng: 27.69 },
-  { nume: "Pechea", lat: 45.633, lng: 27.8 },
-  { nume: "Tudor Vladimirescu", lat: 45.57, lng: 27.65 },
-  { nume: "Târgu Bujor", lat: 45.87, lng: 27.91 },
-  { nume: "Berești", lat: 46.1, lng: 27.89 },
-  { nume: "Șendreni", lat: 45.4, lng: 27.93 },
+/** Localități din zona de montaj (coordonate aproximative, pentru schema hărții; et = poziția etichetei). */
+export const zone: { nume: string; et: "t" | "r" | "l"; lat: number; lng: number; sediu?: boolean }[] = [
+  { nume: "Tecuci", et: "t", lat: 45.849, lng: 27.434, sediu: true },
+  { nume: "Galați", et: "r", lat: 45.435, lng: 28.008 },
+  { nume: "Liești", et: "l", lat: 45.62, lng: 27.53 },
+  { nume: "Ivești", et: "r", lat: 45.68, lng: 27.52 },
+  { nume: "Matca", et: "r", lat: 45.857, lng: 27.533 },
+  { nume: "Munteni", et: "t", lat: 45.93, lng: 27.43 },
+  { nume: "Cosmești", et: "l", lat: 45.86, lng: 27.31 },
+  { nume: "Umbrărești", et: "l", lat: 45.72, lng: 27.47 },
+  { nume: "Cudalbi", et: "r", lat: 45.785, lng: 27.7 },
+  { nume: "Valea Mărului", et: "r", lat: 45.83, lng: 27.69 },
+  { nume: "Pechea", et: "r", lat: 45.633, lng: 27.8 },
+  { nume: "Tudor Vladimirescu", et: "r", lat: 45.57, lng: 27.65 },
+  { nume: "Târgu Bujor", et: "r", lat: 45.87, lng: 27.91 },
+  { nume: "Berești", et: "r", lat: 46.1, lng: 27.89 },
+  { nume: "Șendreni", et: "l", lat: 45.4, lng: 27.93 },
 ];
 
 export const garantie = {

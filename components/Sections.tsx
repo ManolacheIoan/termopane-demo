@@ -60,7 +60,7 @@ export function Hero() {
           <div className="glass absolute right-3 -bottom-6 left-3 rounded-2xl p-4 sm:right-auto sm:-bottom-8 sm:left-6 sm:w-80 lg:-left-8">
             <p className="text-xs font-semibold tracking-wide text-slate uppercase">Ofertă gratuită</p>
             <p className="mt-1 font-display text-lg font-bold">Răspuns în 24 de ore</p>
-            <p className="mt-1 text-sm text-slate">după ce avem dimensiunile, de la tine sau de la măsurători.</p>
+            <p className="mt-1 hidden text-sm text-slate sm:block">după ce avem dimensiunile, de la tine sau de la măsurători.</p>
           </div>
           <span className="absolute top-3 right-3 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-slate">Foto ilustrativă</span>
         </div>
@@ -73,18 +73,18 @@ export function Hero() {
 export function Tehnic() {
   return (
     <section aria-label="Repere tehnice" className="bg-mist pt-14 pb-4 sm:pt-16">
-      <ul className={`${wrap} grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4`}>
+      <div className={wrap}><ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
         {tehnic.map((t, i) => (
-          <li key={t.sufix} className={`reveal d${i} bg-white p-6`}>
+          <li key={t.sufix} className={`reveal d${i} bg-white p-4 sm:p-6`}>
             <p className="font-display text-ink">
-              {t.prefix && <span className="mr-1.5 text-sm font-semibold text-slate">{t.prefix}</span>}
-              <span className="text-4xl font-extrabold tracking-tight text-petrol"><Counter to={t.valoare} /></span>
-              <span className="ml-1.5 text-lg font-bold">{t.sufix}</span>
+              {t.prefix && <span className="mr-1.5 text-xs font-semibold text-slate sm:text-sm">{t.prefix}</span>}
+              <span className="text-3xl font-extrabold tracking-tight text-petrol sm:text-4xl"><Counter to={t.valoare} /></span>
+              <span className="ml-1.5 block text-base font-bold sm:inline sm:text-lg">{t.sufix}</span>
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate">{t.text}</p>
+            <p className="mt-2 text-[13px] leading-relaxed text-slate sm:text-sm">{t.text}</p>
           </li>
         ))}
-      </ul>
+      </ul></div>
     </section>
   );
 }
@@ -119,7 +119,7 @@ export function Produse() {
           ))}
           <li className="reveal d1">
             <a href="#oferta" className="lift flex h-full flex-col justify-between rounded-2xl border border-petrol/25 bg-gradient-to-br from-petrol to-petrol-d p-6 text-white">
-              <Art name="masura" className="h-20 w-20 text-white/80" />
+              <Art name="masura" className="h-28 w-28 text-white/85" />
               <div>
                 <h3 className="mt-6 font-display text-xl font-bold">Nu știi ce ți se potrivește?</h3>
                 <p className="mt-2 text-[15px] text-white/85">Venim gratuit, măsurăm și îți explicăm variantele pe loc.</p>
@@ -237,8 +237,8 @@ export function Lucrari() {
 
 /* 7. Zona de montaj */
 export function Zona() {
-  const X = (lng: number) => ((lng - 27.18) / 0.98) * 400;
-  const Y = (lat: number) => ((46.18 - lat) / 0.86) * 340 + 10;
+  const X = (lng: number) => ((lng - 27.12) / 1.0) * 400;
+  const Y = (lat: number) => ((46.17 - lat) / 0.84) * 330 + 18;
   const sediu = zone.find((z) => z.sediu)!;
   return (
     <section id="zona" className="py-20 sm:py-24">
@@ -263,15 +263,13 @@ export function Zona() {
             <circle cx={X(sediu.lng)} cy={Y(sediu.lat)} r="150" fill="url(#r)" />
             <circle cx={X(sediu.lng)} cy={Y(sediu.lat)} r="75" fill="none" stroke="#0b6e7f" strokeOpacity=".35" strokeDasharray="3 5" />
             <circle cx={X(sediu.lng)} cy={Y(sediu.lat)} r="150" fill="none" stroke="#0b6e7f" strokeOpacity=".2" strokeDasharray="3 5" />
-            {/* Siret și Dunăre, schematic */}
-            <path d="M60 10 C 90 80, 70 140, 120 200 S 230 300, 330 330" fill="none" stroke="#8fd3e0" strokeWidth="3" strokeLinecap="round" opacity=".7" />
-            <path d="M300 350 C 340 330, 370 300, 398 296" fill="none" stroke="#8fd3e0" strokeWidth="5" strokeLinecap="round" opacity=".7" />
             {zone.map((z) => {
-              const x = X(z.lng), y = Y(z.lat), right = x < 300;
+              const x = X(z.lng), y = Y(z.lat), r = z.sediu ? 9 : 4.5;
+              const [tx, ty, anchor] = (z.et === "t" ? [x, y - r - 7, "middle"] : z.et === "l" ? [x - r - 5, y + 4, "end"] : [x + r + 5, y + 4, "start"]) as [number, number, "middle" | "end" | "start"];
               return (
                 <g key={z.nume}>
-                  {z.sediu ? <circle cx={x} cy={y} r="9" fill="#0b6e7f" stroke="#fff" strokeWidth="3" /> : <circle cx={x} cy={y} r="4.5" fill="#fff" stroke="#0b6e7f" strokeWidth="2" />}
-                  <text x={right ? x + (z.sediu ? 14 : 9) : x - 9} y={y + 4} textAnchor={right ? "start" : "end"} fontSize={z.sediu ? 15 : 12} fontWeight={z.sediu ? 800 : 600} fill="#0d1b24" fontFamily="var(--font-inter)" paintOrder="stroke" stroke="#fff" strokeWidth="3">{z.nume}</text>
+                  {z.sediu ? <circle cx={x} cy={y} r={r} fill="#0b6e7f" stroke="#fff" strokeWidth="3" /> : <circle cx={x} cy={y} r={r} fill="#fff" stroke="#0b6e7f" strokeWidth="2" />}
+                  <text x={tx} y={ty} textAnchor={anchor} fontSize={z.sediu ? 15 : 12} fontWeight={z.sediu ? 800 : 600} fill="#0d1b24" fontFamily="var(--font-inter)" paintOrder="stroke" stroke="#fff" strokeWidth="3">{z.nume}</text>
                 </g>
               );
             })}
@@ -302,13 +300,15 @@ export function Garantie() {
             <p className="text-[15px] leading-relaxed text-white/85">{garantie.service}</p>
           </div>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
           {garantie.puncte.map((g, i) => (
-            <li key={g.titlu} className={`reveal d${i} rounded-2xl border border-white/12 bg-gradient-to-b from-white/[.09] to-white/[.03] p-6`}>
+            <li key={g.titlu} className={`reveal d${i} grid gap-x-5 rounded-2xl border border-white/12 bg-gradient-to-b from-white/[.09] to-white/[.03] p-6 lg:grid-cols-[auto_1fr_auto] lg:items-center`}>
               <ShieldCheck aria-hidden="true" className="h-7 w-7 text-sky" strokeWidth={1.5} />
-              <h3 className="mt-5 font-display text-lg font-bold">{g.titlu}</h3>
-              <p className="mt-1 font-display text-2xl font-extrabold"><T>{g.perioada}</T></p>
-              <p className="mt-3 text-sm leading-relaxed text-white/75">{g.text}</p>
+              <div className="mt-5 lg:mt-0">
+                <h3 className="font-display text-lg font-bold">{g.titlu}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-white/75">{g.text}</p>
+              </div>
+              <p className="mt-4 font-display text-xl font-extrabold lg:mt-0 lg:text-right"><T>{g.perioada}</T></p>
             </li>
           ))}
         </ul>

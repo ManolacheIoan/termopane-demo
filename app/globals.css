@@ -27,6 +27,8 @@ body { background: #fff; color: var(--color-ink); }
   color: #7a4b00; background: #fff6e0; border: 1px dashed #d19a2e; border-radius: 6px; padding: 0 .45em;
 }
 
+.on-dark .tbd { color: #ffe3a3; background: rgb(255 214 120 / .12); border-color: rgb(255 214 120 / .55); }
+
 /* Grilă arhitecturală fină (SVG mic repetat, ieftin la randare) */
 .blueprint {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0v48' fill='none' stroke='%230b6e7f' stroke-opacity='.07'/%3E%3C/svg%3E");

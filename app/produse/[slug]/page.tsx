@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { preload } from "react-dom";
 import { ArrowRight, ChevronRight, CircleCheck, Phone } from "lucide-react";
 import { produse, site } from "@/content/site";
-import { img, og, srcSet } from "@/lib";
+import { og } from "@/lib";
 import { ArtPanel } from "@/components/Art";
 import { Photo } from "@/components/Photo";
 import { T } from "@/components/T";
@@ -24,7 +23,6 @@ export default async function ProdusPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const p = produse.find((x) => x.slug === slug);
   if (!p) notFound();
-  preload(img(p.imagine, 1024), { as: "image", imageSrcSet: srcSet(p.imagine), imageSizes: "(min-width: 1024px) 45vw, 100vw", fetchPriority: "high" });
   const alte = produse.filter((x) => x.slug !== p.slug).slice(0, 3);
   return (
     <>
