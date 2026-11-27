@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { site } from "@/content/site";
 
 export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
@@ -14,10 +13,10 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.nume} – pagina principală`}>
+    <Link href="/" prefetch={false} className="flex items-center gap-2.5">
       <LogoMark />
       <span className="leading-none">
-        <span className={`block font-display text-[17px] font-extrabold tracking-tight ${dark ? "text-white" : "text-ink"}`}>Clar<span className={dark ? "text-sky" : "text-petrol"}>View</span></span>
+        <span className={`block font-display text-[17px] font-extrabold tracking-tight ${dark ? "text-white" : "text-ink"}`}>Clar<span className={dark ? "text-sky" : "text-petrol"}>View</span></span>{" "}
         <span className={`mt-1 block text-[10px] font-semibold tracking-[.2em] uppercase ${dark ? "text-white/70" : "text-slate"}`}>Termopane</span>
       </span>
     </Link>

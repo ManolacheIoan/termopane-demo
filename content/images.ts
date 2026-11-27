@@ -9,13 +9,13 @@ const u = (autor: string, user: string, id: string) => ({ autor, profil: `https:
 
 export const stock = {
   hero: { w: 1600, h: 1066, alt: "Casă modernă albă, cu ferestre mari, într-o zi senină", ...u("Salvo Media LLC", "salvomedia", "W7XqqixNnII") },
-  pvc: { w: 1600, h: 2400, alt: "Dormitor luminos cu ferestre albe înalte și parchet de lemn", ...u("Julia", "beazy", "ABohRftG_Os") },
+  pvc: { w: 1600, h: 1200, alt: "Dormitor luminos cu ferestre albe înalte și parchet de lemn", ...u("Julia", "beazy", "ABohRftG_Os") },
   aluminiu: { w: 1600, h: 1066, alt: "Casă modernă cu pereți de sticlă în profile subțiri, deschisă spre curte", ...u("Salvo Media LLC", "salvomedia", "ylzGfY-xzBY") },
-  usi: { w: 1600, h: 2134, alt: "Ușă de intrare cu toc negru și panouri de sticlă, lângă un perete din lemn", ...u("Capped X", "cappedx", "9r4RVJMOyYs") },
+  usi: { w: 1600, h: 1200, alt: "Ușă de intrare cu toc negru și panouri de sticlă, lângă un perete din lemn", ...u("Capped X", "cappedx", "9r4RVJMOyYs") },
   glisante: { w: 1600, h: 1066, alt: "Cameră goală cu o ușă glisantă mare de sticlă spre balcon", ...u("Lisa Anna", "lisaanna195", "bqxXFQ8s2Y4") },
-  cortina: { w: 1600, h: 2400, alt: "Fațadă de sticlă cu profile verticale și reflexii", ...u("Bernd Dittrich", "hdbernd", "WiKYc51VAVY") },
+  cortina: { w: 1600, h: 1200, alt: "Fațadă de sticlă cu profile verticale și reflexii", ...u("Bernd Dittrich", "hdbernd", "WiKYc51VAVY") },
   rulouri: { w: 1600, h: 1066, alt: "Trei ferestre cu rulouri exterioare albe coborâte, pe o fațadă verde", ...u("Pawel Czerwinski", "pawel_czerwinski", "LBwVPZtTDyM") },
-  pervaz: { w: 1600, h: 2400, alt: "Glastră cu flori pe un pervaz alb lat, lângă fereastră", ...u("Chris Linnett", "chrislinnett", "cM0cQZKzaEY") },
+  pervaz: { w: 1600, h: 1200, alt: "Glastră cu flori pe un pervaz alb lat, lângă fereastră", ...u("Chris Linnett", "chrislinnett", "cM0cQZKzaEY") },
   casa4: { w: 1600, h: 1067, alt: "Vilă albă cu terase vitrate și piscină", ...u("John Fornander", "johnfo", "Id7u0EkTjBE") },
   casa5: { w: 1600, h: 1069, alt: "Casă modernă cu ferestre mari de colț, lângă o casă tradițională", ...u("André François McKenzie", "silverhousehd", "08uIUe2a9XY") },
   casa6: { w: 1600, h: 900, alt: "Casă modernă cu ușă de intrare vitrată și placare din lemn", ...u("Salman Saqib", "salmansaqib", "URD4NdWyd60") },

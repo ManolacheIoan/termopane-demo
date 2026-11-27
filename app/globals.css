@@ -61,8 +61,8 @@ body { background: #fff; color: var(--color-ink); }
 
 /* Reveal la scroll: doar mișcare, conținutul e mereu lizibil */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal:not(.in) { transform: translateY(22px); opacity: .35; }
-  .js .reveal { transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .9s; }
+  .js .reveal:not(.in) { transform: translateY(22px); }
+  .js .reveal { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
   .js .reveal.d1 { transition-delay: .08s; } .js .reveal.d2 { transition-delay: .16s; } .js .reveal.d3 { transition-delay: .24s; }
   .hero-in { animation: heroIn .9s cubic-bezier(.2,.7,.2,1) both; }
   .hero-in.d1 { animation-delay: .08s; } .hero-in.d2 { animation-delay: .16s; } .hero-in.d3 { animation-delay: .26s; }

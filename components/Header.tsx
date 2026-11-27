@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ClipboardList, Phone } from "lucide-react";
 import { nav, site } from "@/content/site";
@@ -58,9 +57,9 @@ export function CallBar() {
       <a href={`tel:${site.telefon.tel}`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-petrol/40 bg-white py-3 text-sm font-semibold text-petrol-d">
         <Phone aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />Sună
       </a>
-      <Link href="/#oferta" className="inline-flex items-center justify-center gap-2 rounded-xl bg-petrol py-3 text-sm font-semibold text-white">
+      <a href="/#oferta" className="inline-flex items-center justify-center gap-2 rounded-xl bg-petrol py-3 text-sm font-semibold text-white">
         <ClipboardList aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />Cere ofertă
-      </Link>
+      </a>
     </div>
   );
 }

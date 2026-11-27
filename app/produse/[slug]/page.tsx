@@ -32,7 +32,7 @@ export default async function ProdusPage({ params }: { params: Promise<{ slug: s
           <div>
             <nav aria-label="Breadcrumb" className="text-sm text-slate">
               <ol className="flex flex-wrap items-center gap-1.5">
-                <li><Link href="/" className="hover:text-petrol">Acasă</Link></li>
+                <li><Link href="/" prefetch={false} className="hover:text-petrol">Acasă</Link></li>
                 <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
                 <li><a href="/#produse" className="hover:text-petrol">Produse</a></li>
                 <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
@@ -87,9 +87,9 @@ export default async function ProdusPage({ params }: { params: Promise<{ slug: s
           <ul className="mt-8 grid gap-5 sm:grid-cols-3">
             {alte.map((x) => (
               <li key={x.slug}>
-                <Link href={`/produse/${x.slug}/`} className="lift zoom flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white">
-                  <Photo k={x.imagine} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[16/10]" />
-                  <span className="p-5 font-display text-lg font-bold">{x.nume}</span>
+                <Link href={`/produse/${x.slug}/`} className="lift zoom flex h-full items-center overflow-hidden rounded-2xl border border-line bg-white sm:flex-col sm:items-stretch">
+                  <Photo k={x.imagine} sizes="(min-width: 640px) 33vw, 96px" className="aspect-square w-24 shrink-0 sm:aspect-[16/10] sm:w-auto" />
+                  <span className="flex flex-1 items-center justify-between gap-3 p-4 font-display text-base font-bold sm:p-5 sm:text-lg">{x.nume}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-petrol" /></span>
                 </Link>
               </li>
             ))}
